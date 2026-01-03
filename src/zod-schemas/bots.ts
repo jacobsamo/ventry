@@ -79,7 +79,18 @@ export const botsTable = zodTable("bots", {
   goals: z.array(botGoalSchema).default(["capture_contact", "understand_problem"]),
 
   // Business hours
-  businessHours: businessHoursSchema.default({}),
+  businessHours: businessHoursSchema.default(() => ({
+    timezone: "America/New_York",
+    schedule: [
+      { day: 1, start: "09:00", end: "17:00", enabled: true },
+      { day: 2, start: "09:00", end: "17:00", enabled: true },
+      { day: 3, start: "09:00", end: "17:00", enabled: true },
+      { day: 4, start: "09:00", end: "17:00", enabled: true },
+      { day: 5, start: "09:00", end: "17:00", enabled: true },
+      { day: 6, start: "09:00", end: "17:00", enabled: false },
+      { day: 0, start: "09:00", end: "17:00", enabled: false },
+    ],
+  })),
   afterHoursBehavior: afterHoursBehaviorSchema.default("capture_lead"),
   afterHoursConfig: afterHoursConfigSchema.optional(),
 

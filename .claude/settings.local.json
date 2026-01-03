@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bunx shadcn@latest add:*)",
+      "Bash(bun run dev)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(bunx convex dev:*)",
+      "Bash(taskkill //F //PID 34544)",
+      "WebFetch(domain:docs.convex.dev)",
+      "Bash(bunx tsc:*)",
+      "mcp__plugin_context7_context7__query-docs",
+      "Bash(cat:*)"
+    ]
+  }
+}

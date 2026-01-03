@@ -15,7 +15,10 @@ export const agenciesTable = zodTable("agencies", {
   settings: z.object({
     timezone: z.string().default("America/New_York"),
     defaultCurrency: z.string().default("USD"),
-  }).default({}),
+  }).default(() => ({
+    timezone: "America/New_York",
+    defaultCurrency: "USD",
+  })),
 });
 
 export type Agency = z.infer<typeof agenciesTable.schema>;

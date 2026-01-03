@@ -81,7 +81,14 @@ export const usageRecordsTable = zodTable("usageRecords", {
   orgId: zid("organizations"),
   botId: zid("bots").optional(),
   period: z.string().describe("YYYY-MM format"),
-  metrics: usageMetricsSchema.default({}),
+  metrics: usageMetricsSchema.default(() => ({
+    phoneMinutes: 0,
+    smsCount: 0,
+    webChatMessages: 0,
+    aiTokens: 0,
+    leadsGenerated: 0,
+    conversationsCount: 0,
+  })),
 });
 
 /**
